@@ -1,0 +1,14 @@
+{
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false,
+  "reportImplicitRelativeImport": false,
+  "pythonVersion": "3.12",
+  "include": ["app", "alembic"],
+  "exclude": ["**/__pycache__", "**/.pytest_cache"],
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": ["."]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-02-19T23:22:33.469368",
+  "configuration": {
+    "messages": 100000,
+    "batch_size": 100,
+    "redis_url": "redis://localhost:6379",
+    "stream": "ingestion-events"
+  },
+  "publishing": {
+    "published_count": 100000,
+    "publish_time_sec": 3.3635675410005206,
+    "avg_rate": 29730.338035743498
+  },
+  "processing": {
+    "success": true,
+    "processed_count": 99999,
+    "processing_time_sec": 15.017079397999623,
+    "avg_rate": 6659.017865572486,
+    "errors": []
+  },
+  "integrity": {
+    "price_count": {
+      "valid": true,
+      "expected_min": 95000,
+      "actual": 100000,
+      "message": "Competitor prices: 100000 (expected >= 95000)"
+    },
+    "suggestions": {
+      "valid": false,
+      "expected_min": 1,
+      "actual": 0,
+      "message": "Price suggestions: 0 (expected >= 1)"
+    },
+    "duplicates": {
+      "valid": true,
+      "duplicate_count": 0,
+      "message": "No duplicates found"
+    },
+    "dlq": {
+      "entries": 10000
+    }
+  },
+  "success": true
+}

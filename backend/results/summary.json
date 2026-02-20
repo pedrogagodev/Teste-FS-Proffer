@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-02-19T20:16:40.940874",
+  "phases": {
+    "seed": {
+      "success": true,
+      "exit_code": 0
+    },
+    "api": {
+      "success": true,
+      "exit_code": 0,
+      "output_file": "results/api_sustained.json"
+    },
+    "worker": {
+      "success": true,
+      "exit_code": 0,
+      "output_file": "results/worker.json"
+    },
+    "report": {
+      "success": true,
+      "exit_code": 0,
+      "html_file": "results/benchmark_report.html",
+      "markdown_file": "results/benchmark_report.md"
+    }
+  }
+}

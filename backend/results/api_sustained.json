@@ -1,0 +1,127 @@
+{
+  "timestamp": "2026-02-19T23:22:14.304345Z",
+  "scenario": {
+    "name": "sustained",
+    "passed": false,
+    "details": {
+      "target_rps": 578,
+      "duration_sec": 300,
+      "error_pct": 99.82699061712447,
+      "max_error_pct": 1.0,
+      "p95_latency_ms": 1.2639249998755986,
+      "p95_limit_ms": 500,
+      "achieved_rps": 577.8637802980438,
+      "min_rps": 549.1,
+      "calibration": {
+        "max_rps": 0.0,
+        "recommended_concurrency": 0,
+        "passed": false,
+        "actual_rps": 0.0,
+        "error_rate": 0.0,
+        "message": "Generator cannot meet target. Max: 0.0 RPS, Target: 578.0 RPS"
+      },
+      "run": {
+        "requests_scheduled": 173401,
+        "metrics": {
+          "total_requests": 173401,
+          "successful_requests": 300,
+          "failed_requests": 173101,
+          "p50_latency_ms": 0.7304049995582318,
+          "p95_latency_ms": 1.2639249998755986,
+          "p99_latency_ms": 1.6544100017199526,
+          "min_latency_ms": 0.33166200046252925,
+          "max_latency_ms": 34.83239299930574,
+          "mean_latency_ms": 0.79194915780613,
+          "rps": 577.8637802980438,
+          "duration_seconds": 300.0724494457245
+        }
+      }
+    }
+  },
+  "batch_contract": {
+    "passed": false,
+    "contract": {
+      "min_batch_size": 1,
+      "max_batch_size": 500,
+      "empty_batch_status": 400,
+      "valid_batch_status": 202,
+      "oversized_batch_status": 400,
+      "rules": [
+        "0 items \u2192 HTTP 400 (rejected)",
+        "1..500 items \u2192 HTTP 202 (accepted)",
+        "501+ items \u2192 HTTP 400 (rejected)"
+      ]
+    },
+    "results": [
+      {
+        "item_count": 0,
+        "http_status": 422,
+        "passed": false,
+        "message": "Empty batch: expected 400, got 422",
+        "details": {
+          "item_count": 0,
+          "expected_status": 400,
+          "actual_status": 422,
+          "status_match": false,
+          "batch_valid": false
+        }
+      },
+      {
+        "item_count": 1,
+        "http_status": 202,
+        "passed": true,
+        "message": "Valid batch (1 items): expected 202, got 202",
+        "details": {
+          "item_count": 1,
+          "expected_status": 202,
+          "actual_status": 202,
+          "status_match": true,
+          "batch_valid": true,
+          "processed_count": 0,
+          "process_ratio": 0.0
+        }
+      },
+      {
+        "item_count": 500,
+        "http_status": 202,
+        "passed": true,
+        "message": "Valid batch (500 items): expected 202, got 202",
+        "details": {
+          "item_count": 500,
+          "expected_status": 202,
+          "actual_status": 202,
+          "status_match": true,
+          "batch_valid": true,
+          "processed_count": 0,
+          "process_ratio": 0.0
+        }
+      },
+      {
+        "item_count": 501,
+        "http_status": 422,
+        "passed": false,
+        "message": "Oversized batch (501 items): expected 400, got 422",
+        "details": {
+          "item_count": 501,
+          "expected_status": 400,
+          "actual_status": 422,
+          "status_match": false,
+          "batch_valid": false
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "total_requests": 173401,
+    "successful_requests": 300,
+    "failed_requests": 173101,
+    "p50_latency_ms": 0.7304049995582318,
+    "p95_latency_ms": 1.2639249998755986,
+    "p99_latency_ms": 1.6544100017199526,
+    "min_latency_ms": 0.33166200046252925,
+    "max_latency_ms": 34.83239299930574,
+    "mean_latency_ms": 0.79194915780613,
+    "rps": 577.6514046842783,
+    "duration_seconds": 300.1827721595764
+  }
+}
