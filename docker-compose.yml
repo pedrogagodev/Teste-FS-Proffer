@@ -1,0 +1,100 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: smartprice
+      POSTGRES_PASSWORD: smartprice
+      POSTGRES_DB: smartprice
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartprice"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://smartprice:smartprice@db:5432/smartprice
+      DATABASE_URL_SYNC: postgresql://smartprice:smartprice@db:5432/smartprice
+      APP_ENV: development
+      LOG_LEVEL: INFO
+      MESSAGING_PROVIDER: redis
+      REDIS_URL: redis://redis:6379/0
+      ASYNC_STRICT_MODE: "True"
+      INGESTION_TOPIC: ingestion-events
+      INGESTION_CONSUMER_GROUP: smartprice-consumers
+      INGESTION_DLQ_TOPIC: ingestion-events-dlq
+      MAX_PROCESSING_ATTEMPTS: 5
+      INGESTION_STREAM_MAXLEN: 500000
+      INGESTION_DLQ_MAXLEN: 100000
+      STREAM_TRIM_APPROXIMATE: "True"
+      API_KEYS: '["test-key-001"]'
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    entrypoint: ["python", "-m", "app.presentation.run_worker"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://smartprice:smartprice@db:5432/smartprice
+      DATABASE_URL_SYNC: postgresql://smartprice:smartprice@db:5432/smartprice
+      APP_ENV: development
+      LOG_LEVEL: INFO
+      MESSAGING_PROVIDER: redis
+      REDIS_URL: redis://redis:6379/0
+      ASYNC_STRICT_MODE: "True"
+      INGESTION_TOPIC: ingestion-events
+      INGESTION_CONSUMER_GROUP: smartprice-consumers
+      INGESTION_DLQ_TOPIC: ingestion-events-dlq
+      MAX_PROCESSING_ATTEMPTS: 5
+      INGESTION_STREAM_MAXLEN: 500000
+      INGESTION_DLQ_MAXLEN: 100000
+      STREAM_TRIM_APPROXIMATE: "True"
+      API_KEYS: '["test-key-001"]'
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8000
+        - VITE_API_KEY=test-key-001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
