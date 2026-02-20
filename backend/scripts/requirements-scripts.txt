@@ -1,0 +1,21 @@
+# Data generation - ASYNC PostgreSQL
+asyncpg>=0.29.0
+
+# HTTP load testing
+aiohttp>=3.9.0
+aiodns>=3.1.0
+aiohttp-retry>=2.8.0
+
+# Redis
+redis>=5.0.0
+
+# Metrics & reporting
+matplotlib>=3.8.0
+rich>=13.7.0
+orjson>=3.9.0
+
+# Environment & logging
+python-dotenv>=1.0.0
+pydantic-settings>=2.1.0
+structlog>=23.0.0
+faker>=22.0.0
