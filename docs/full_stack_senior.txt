@@ -1,0 +1,71 @@
+Desafio Técnico Senior Full Stack: "SmartPrice" Engine
+
+1. Contexto & Objetivo
+A PharmaFlow está perdendo competitividade. Nossos preços de venda estão estáticos, enquanto o mercado flutua diariamente.
+
+Sua Missão: Construir o SmartPrice, um motor que ingere preços de concorrentes e sugere, automaticamente, atualizações de preços para nossos produtos baseados em regras de negócio de margem e competitividade.
+
+Expectativa de Tempo: Você tem 3 dias para a entrega.
+
+Priorizamos Arquitetura de Software e Qualidade de Código sobre interfaces bonitas.
+
+2. Requisitos Técnicos
+
+A. Backend (Python + PostgreSQL)
+
+	- Stack: FastAPI ou Flask.
+
+1. Modelagem de Dados: Você precisará armazenar:
+
+	- Produtos: (ID, Nome, Custo, Preço de Venda Atual).
+
+	- Preços de Concorrentes: (ID, Produto Relacionado, Nome Concorrente, Preço, Data da Coleta).
+
+	- Sugestões de Preço: Tabela onde o sistema armazena o resultado do cálculo (Produto, Novo Preço, Status: Pendente | Aprovado).
+
+2. A "Engine" de Precificação (O Coração do Teste): Crie um endpoint POST /prices/ingest que receba um lote de preços de concorrentes (ver JSON anexo). Ao receber os dados:
+
+	- O sistema deve calcular a média de preço do mercado para aquele produto.
+
+	- Aplique a Regra de Negócio: O novo preço sugerido deve ser a Média do Mercado - 10%.
+
+	- Regra de Segurança (Safety Guard): O novo preço nunca pode ser menor que o Custo do produto + 5% de margem mínima.
+
+	- Gere uma entrada na tabela de Sugestões de Preço.
+
+
+B. Frontend (React)
+	- Stack: React (Vite ou Next.js).
+
+	- Dashboard de Oportunidades: Crie uma tela para o Gerente da loja contendo uma tabela listando apenas produtos com sugestões Pendentes.
+
+		- Colunas: Produto | Preço Atual | Preço Sugerido | Ação.
+
+		- Botão "Aprovar": Ao clicar, o frontend chama a API para efetivar a mudança (atualizar o Preço do Produto e arquivar a sugestão).
+
+
+C. Infraestrutura & DevOps
+	- Docker: O projeto deve rodar via docker-compose up (API + Frontend + Banco).
+
+	- Arquitetura GCP (Teórica):
+
+	- Imagine que este sistema receberá 50 milhões de preços por dia.
+
+		No arquivo com o desenho da solução GCP, descreva como você arquitetaria a ingestão desses dados no GCP sem travar a API principal...
+
+3. Critérios de Avaliação
+
+	- Qualidade da Solução.
+
+	- Performance.
+
+	- Tratamento de Dados.
+
+
+4. Entregáveis
+
+	- Link do Repositório (GitHub/GitLab).
+
+	- Documentação/Instruções de como rodar o projeto.
+
+	- Arquivo/Link com o desenho da solução GCP.

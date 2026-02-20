@@ -1,0 +1,50 @@
+{
+  "instructions": "Use estes dados para popular seu banco de dados inicial ou para testar o endpoint de ingestão.",
+  "products": [
+    {
+      "sku": "MED-101",
+      "name": "Dipirona 500mg",
+      "cost_price": 3.00,
+      "current_sales_price": 8.50
+    },
+    {
+      "sku": "MED-102",
+      "name": "Vitamina C Efervescente",
+      "cost_price": 10.00,
+      "current_sales_price": 25.00
+    },
+    {
+      "sku": "MED-103",
+      "name": "Protetor Solar FPS 50",
+      "cost_price": 40.00,
+      "current_sales_price": 60.00
+    }
+  ],
+  "competitor_updates_stream": [
+    {
+      "sku": "MED-101",
+      "competitor": "Farmácia A",
+      "price": 5.00
+    },
+    {
+      "sku": "MED-101",
+      "competitor": "Farmácia B",
+      "price": 5.20
+    },
+    {
+      "sku": "MED-102",
+      "competitor": "Farmácia A",
+      "price": 18.00
+    },
+    {
+      "sku": "MED-102",
+      "competitor": "Supermercado X",
+      "price": 17.50
+    },
+    {
+      "sku": "MED-103",
+      "competitor": "Farmácia C (Queima de Estoque)",
+      "price": 35.00
+    }
+  ]
+}
